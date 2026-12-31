@@ -50,14 +50,15 @@ jobs:
           # AppImage needs FUSE; extract the SquashFS instead of running it directly
           chmod +x Winc.AppImage
           ./Winc.AppImage --appimage-extract >/dev/null
-          sudo install squashfs-root/winc /usr/local/bin/winc
+          sudo install squashfs-root/usr/bin/winc /usr/local/bin/winc
       - name: Install Winc CLI (Windows)
         if: runner.os == 'Windows'
         run: |
           curl -sL "https://github.com/DEEIX-AI/Winc/releases/download/v${WINC_VERSION}/Winc-${WINC_VERSION}-windows-x64-portable.zip" -o winc.zip
           python -m zipfile -e winc.zip .
-          mkdir -p /usr/local/bin
-          cp winc.exe /usr/local/bin/
+          mkdir -p "$HOME/.local/bin"
+          cp winc.exe "$HOME/.local/bin/"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Winc version
         if: runner.os != 'macOS'
         run: winc --version
@@ -84,8 +85,9 @@ jobs:
         run: |
           curl -sL "https://github.com/DEEIX-AI/Winc/releases/download/v${WINC_VERSION}/Winc-${WINC_VERSION}-linux-x64.AppImage" -o Winc.AppImage
           # AppImage needs FUSE; extract the SquashFS instead of running it directly
+          chmod +x Winc.AppImage
           ./Winc.AppImage --appimage-extract >/dev/null
-          sudo install squashfs-root/winc /usr/local/bin/winc
+          sudo install squashfs-root/usr/bin/winc /usr/local/bin/winc
       - name: Check plugin
         run: winc plugin check plugins/gruvbox
       - name: Pack plugin
