@@ -33,7 +33,12 @@ jobs:
       - name: Install Winc CLI (macOS)
         if: runner.os == 'macOS'
         run: |
-          curl -sL "https://github.com/DEEIX-AI/Winc/releases/download/v${WINC_VERSION}/Winc-${WINC_VERSION}-macos-arm64.dmg" -o winc.dmg
+          if [ "$(uname -m)" = arm64 ]; then
+            asset="Winc-${WINC_VERSION}-macos-arm64.dmg"
+          else
+            asset="Winc-${WINC_VERSION}-macos-x64.dmg"
+          fi
+          curl -sL "https://github.com/DEEIX-AI/Winc/releases/download/v${WINC_VERSION}/$asset" -o winc.dmg
           hdiutil attach winc.dmg -mountpoint winc-dmg -nobrowse -quiet
           sudo cp winc-dmg/winc.app/Contents/MacOS/winc /usr/local/bin/winc
           hdiutil detach winc-dmg -quiet
@@ -43,16 +48,18 @@ jobs:
         run: |
           curl -sL "https://github.com/DEEIX-AI/Winc/releases/download/v${WINC_VERSION}/Winc-${WINC_VERSION}-linux-x64.AppImage" -o Winc.AppImage
           # AppImage needs FUSE; extract the SquashFS instead of running it directly
+          chmod +x Winc.AppImage
           ./Winc.AppImage --appimage-extract >/dev/null
           sudo install squashfs-root/winc /usr/local/bin/winc
       - name: Install Winc CLI (Windows)
         if: runner.os == 'Windows'
         run: |
           curl -sL "https://github.com/DEEIX-AI/Winc/releases/download/v${WINC_VERSION}/Winc-${WINC_VERSION}-windows-x64-portable.zip" -o winc.zip
-          unzip -q winc.zip winc.exe
+          python -m zipfile -e winc.zip .
           mkdir -p /usr/local/bin
           cp winc.exe /usr/local/bin/
       - name: Winc version
+        if: runner.os != 'macOS'
         run: winc --version
       - name: Check plugin
         run: winc plugin check plugins/gruvbox
