@@ -1,37 +1,44 @@
 # Winc Gruvbox
 
-## 中文
+Gruvbox color themes for [Winc](https://github.com/DEEIX-AI/Winc) — six themes, dark and light at three contrast levels each:
 
-此 Winc 插件提供 gruvbox 配色主题的移植版本，包含深色与浅色各三档对比度，共六个主题：
+| Dark | Light |
+| --- | --- |
+| Gruvbox Dark Hard | Gruvbox Light Hard |
+| Gruvbox Dark Medium | Gruvbox Light Medium |
+| Gruvbox Dark Soft | Gruvbox Light Soft |
 
-- Gruvbox Dark Hard / Medium / Soft
-- Gruvbox Light Hard / Medium / Soft
+Hard / medium / soft correspond to gruvbox's `bg0_hard` / `bg0_medium` / `bg0_soft` backgrounds.
 
-配色取自 [gruvbox](https://github.com/morhetz/gruvbox) 与 [vscode-theme-gruvbox](https://github.com/jdinhify/vscode-theme-gruvbox)，主题文件位于 `themes/`。深色主题以 `winc-night` 为基底，浅色主题以 `winc-day` 为基底；没写的颜色沿用基底。
+Simplified Chinese: [README.zh-CN.md](README.zh-CN.md)
 
-注释为斜体，与 gruvbox 上游一致。
+## Usage
 
-### 检查与打包
+Install the plugin, then pick a theme in Winc's settings under Themes: the six Gruvbox entries appear in the dark and light groups, sorted by contrast.
+
+## Palette and fidelity
+
+Colors are taken from [gruvbox](https://github.com/morhetz/gruvbox) (Pavel Pertsev) and its [VS Code port](https://github.com/jdinhify/vscode-theme-gruvbox) (jdinhify):
+
+- Syntax uses gruvbox's bright palette on dark themes (`red2`/`yellow2`/`green2`/`blue2`/`purple2`/`aqua2`) and the faded palette on light themes.
+- Mappings follow the original Vim scheme where it matters: keywords red, types and attributes yellow, strings and function names green, numbers and constants purple, identifiers and properties blue, preprocessor and builtins aqua.
+- Comments are gray and *italic*, matching upstream.
+- Editor selection is gruvbox's `aqua1` blended at 25% over each background, as in the VS Code port.
+- Terminal ANSI colors are gruvbox's neutral 8 for normal and bright 8 for bright slots.
+
+Theme files live in `themes/`. Dark themes build on the built-in `winc-night` and light themes on `winc-day`, so any color the files don't set falls back to Winc's base palette.
+
+## Compatibility
+
+Requires Winc >= 0.3.978. On Winc >= 0.4.1 the italic comments and the separate variant color apply; older versions ignore those two settings and render everything else identically.
+
+## Development
 
 ```sh
 winc plugin check plugins/gruvbox
 winc plugin pack plugins/gruvbox
 ```
 
-## English
+## License
 
-This Winc plugin ports the gruvbox color scheme, with six themes covering dark and light at three contrast levels:
-
-- Gruvbox Dark Hard / Medium / Soft
-- Gruvbox Light Hard / Medium / Soft
-
-Colors come from [gruvbox](https://github.com/morhetz/gruvbox) and [vscode-theme-gruvbox](https://github.com/jdinhify/vscode-theme-gruvbox); theme files are in `themes/`. Dark themes base on `winc-night` and light themes on `winc-day`; colors not defined here fall back to the base.
-
-Comments are italic, matching upstream gruvbox.
-
-### Check and package
-
-```sh
-winc plugin check plugins/gruvbox
-winc plugin pack plugins/gruvbox
-```
+[MIT](LICENSE). gruvbox and vscode-theme-gruvbox are also MIT-licensed; their copyright notices are included in the LICENSE file.

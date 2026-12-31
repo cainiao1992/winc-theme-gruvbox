@@ -1,0 +1,115 @@
+name: Check and release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, v*
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  WINC_VERSION: 0.4.0
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_type == 'branch')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install Winc CLI (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          curl -sL "https://github.com/DEEIX-AI/Winc/releases/download/v${WINC_VERSION}/Winc-${WINC_VERSION}-macos-arm64.dmg" -o winc.dmg
+          hdiutil attach winc.dmg -mountpoint winc-dmg -nobrowse -quiet
+          sudo cp winc-dmg/winc.app/Contents/MacOS/winc /usr/local/bin/winc
+          hdiutil detach winc-dmg -quiet
+          rm winc.dmg
+      - name: Install Winc CLI (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          curl -sL "https://github.com/DEEIX-AI/Winc/releases/download/v${WINC_VERSION}/Winc-${WINC_VERSION}-linux-x64.AppImage" -o Winc.AppImage
+          # AppImage needs FUSE; extract the SquashFS instead of running it directly
+          ./Winc.AppImage --appimage-extract >/dev/null
+          sudo install squashfs-root/winc /usr/local/bin/winc
+      - name: Install Winc CLI (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          curl -sL "https://github.com/DEEIX-AI/Winc/releases/download/v${WINC_VERSION}/Winc-${WINC_VERSION}-windows-x64-portable.zip" -o winc.zip
+          unzip -q winc.zip winc.exe
+          mkdir -p /usr/local/bin
+          cp winc.exe /usr/local/bin/
+      - name: Winc version
+        run: winc --version
+      - name: Check plugin
+        run: winc plugin check plugins/gruvbox
+
+  pack:
+    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Verify tag matches the manifest version
+        run: |
+          version=$(python3 -c "import json;print(json.load(open('plugins/gruvbox/plugin.json'))['version'])")
+          if [ "$TAG" != "v$version" ]; then
+            echo "tag $TAG does not match manifest version $version" >&2
+            exit 1
+          fi
+      - name: Install Winc CLI
+        run: |
+          curl -sL "https://github.com/DEEIX-AI/Winc/releases/download/v${WINC_VERSION}/Winc-${WINC_VERSION}-linux-x64.AppImage" -o Winc.AppImage
+          # AppImage needs FUSE; extract the SquashFS instead of running it directly
+          ./Winc.AppImage --appimage-extract >/dev/null
+          sudo install squashfs-root/winc /usr/local/bin/winc
+      - name: Check plugin
+        run: winc plugin check plugins/gruvbox
+      - name: Pack plugin
+        run: winc plugin pack plugins/gruvbox
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive="cainiao1992.theme-gruvbox-$TAG.zip"
+          mv "cainiao1992.theme-gruvbox-${TAG#v}.zip" "$archive"
+          notes="$RUNNER_TEMP/release-notes.md"
+          python3 - "$TAG" "$notes" <<'EOF'
+          import re, sys
+          version, output = sys.argv[1], sys.argv[2]
+          version = version[1:]
+          text = open("plugins/gruvbox/CHANGELOG.md", encoding="utf-8").read()
+          heading = re.compile(r"^##\s+" + re.escape(version) + r"\s*$", re.M)
+          match = heading.search(text)
+          if not match:
+              sys.exit(f"no section for {version} in CHANGELOG.md")
+          rest = text[match.end():]
+          next_heading = re.search(r"^##\s+", rest, re.M)
+          body = (rest[:next_heading.start()] if next_heading else rest).strip()
+          if not body:
+              sys.exit(f"empty section for {version} in CHANGELOG.md")
+          open(output, "w", encoding="utf-8").write(body + "\n")
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$archive" --clobber
+          elif gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" "$archive" --title "$TAG" --notes-file "$notes"
+          else
+            gh release create "$TAG" "$archive" --title "$TAG" --notes-file "$notes" --target "$GITHUB_SHA"
+          fi

@@ -4,7 +4,7 @@
   "type": "declarative",
   "id": "cainiao1992.theme-gruvbox",
   "name": "Gruvbox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "winc": ">=0.3.978",
   "license": "MIT",
   "description": "Retro groove color schemes for Winc, ported from gruvbox.",

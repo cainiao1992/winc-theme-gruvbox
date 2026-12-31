@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Change window frame color to `bg4` (`#665c54` dark / `#bdae93` light) so the title bar stands out from the card background.
+
 ## 0.1.0
 
-- 首个版本：移植 gruvbox 深色与浅色各三档对比度（Hard / Medium / Soft）共六个主题。
+- Initial release: port gruvbox as six Winc themes — dark and light at hard, medium and soft contrast levels.

@@ -1,13 +1,13 @@
 {
-  // Gruvbox Light Hard（bg0_hard）。保存后立即生效；没写的颜色沿用 base（winc-day）。
-  // 配色来自 morhetz/gruvbox 与 jdinhify/vscode-theme-gruvbox，语法用 faded 色系。
+  // Gruvbox Light Hard (bg0_hard). Changes apply on save; colors not set here fall back to base (winc-day).
+  // Palette from morhetz/gruvbox and jdinhify/vscode-theme-gruvbox; syntax uses the faded palette.
   "name": "Gruvbox Light Hard",
   "base": "winc-day",
   "dark": false,
   "tintedTab": false,
   "tintedRows": false,
   "colors": {
-    "frame": "#f9f5d7",
+    "frame": "#bdae93",
     "card": "#f9f5d7",
     "popup": "#ebdbb2",
     "text": "#3c3836",

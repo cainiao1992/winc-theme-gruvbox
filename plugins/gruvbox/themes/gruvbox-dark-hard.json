@@ -1,13 +1,13 @@
 {
-  // Gruvbox Dark Hard（bg0_hard）。保存后立即生效；没写的颜色沿用 base（winc-night）。
-  // 配色来自 morhetz/gruvbox 与 jdinhify/vscode-theme-gruvbox。
+  // Gruvbox Dark Hard (bg0_hard). Changes apply on save; colors not set here fall back to base (winc-night).
+  // Palette from morhetz/gruvbox and jdinhify/vscode-theme-gruvbox.
   "name": "Gruvbox Dark Hard",
   "base": "winc-night",
   "dark": true,
   "tintedTab": false,
   "tintedRows": false,
   "colors": {
-    "frame": "#1d2021",
+    "frame": "#665c54",
     "card": "#1d2021",
     "popup": "#3c3836",
     "text": "#ebdbb2",
