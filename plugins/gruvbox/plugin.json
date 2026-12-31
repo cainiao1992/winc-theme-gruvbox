@@ -1,0 +1,22 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "cainiao1992.theme-gruvbox",
+  "name": "Gruvbox",
+  "version": "0.1.0",
+  "winc": ">=0.3.978",
+  "license": "MIT",
+  "description": "Retro groove color schemes for Winc, ported from gruvbox.",
+  "categories": ["themes"],
+  "contributes": {
+    "themes": [
+      "themes/gruvbox-dark-hard.json",
+      "themes/gruvbox-dark-medium.json",
+      "themes/gruvbox-dark-soft.json",
+      "themes/gruvbox-light-hard.json",
+      "themes/gruvbox-light-medium.json",
+      "themes/gruvbox-light-soft.json"
+    ]
+  }
+}

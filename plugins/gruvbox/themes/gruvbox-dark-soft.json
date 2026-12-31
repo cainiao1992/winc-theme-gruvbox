@@ -1,0 +1,82 @@
+{
+  // Gruvbox Dark Soft（bg0_soft）。保存后立即生效；没写的颜色沿用 base（winc-night）。
+  // 配色来自 morhetz/gruvbox 与 jdinhify/vscode-theme-gruvbox。
+  "name": "Gruvbox Dark Soft",
+  "base": "winc-night",
+  "dark": true,
+  "tintedTab": false,
+  "tintedRows": false,
+  "colors": {
+    "frame": "#32302f",
+    "card": "#32302f",
+    "popup": "#3c3836",
+    "text": "#ebdbb2",
+    "textMuted": "#bdae93",
+    "textDim": "#7c6f64",
+    "accent": "#83a598",
+    "accentFill": "#458588",
+    "selection": "#404B3E",
+    "error": "#fb4934",
+    "warning": "#fabd2f",
+    "gutter": {
+      "normal": "#665c54",
+      "current": "#bdae93"
+    },
+    "git": {
+      "modified": "#fabd2f",
+      "added": "#b8bb26",
+      "deleted": "#fb4934",
+      "conflict": "#d3869b",
+      "untracked": "#8ec07c"
+    },
+    "diff": {
+      "modified": "#fabd2f",
+      "added": "#b8bb26",
+      "deleted": "#fb4934"
+    },
+    "syntax": {
+      "text": "#ebdbb2",
+      "keyword": "#fb4934",
+      "type": "#fabd2f",
+      "string": "#b8bb26",
+      "number": "#d3869b",
+      "comment": "#928374",
+      "function": "#b8bb26",
+      "decorator": "#fabd2f",
+      "property": "#83a598",
+      "interpolation": "#8ec07c",
+      "variable": "#83a598",
+      "parameter": "#83a598",
+      "constant": "#d3869b",
+      "namespace": "#8ec07c",
+      "builtin": "#8ec07c",
+      "operator": "#ebdbb2",
+      "tag": "#8ec07c",
+      "attribute": "#fabd2f",
+      "escape": "#fb4934",
+      "macro": "#8ec07c",
+      "variant": "#d3869b"
+    },
+    "ansi": {
+      "black": "#3c3836",
+      "red": "#cc241d",
+      "green": "#98971a",
+      "yellow": "#d79921",
+      "blue": "#458588",
+      "magenta": "#b16286",
+      "cyan": "#689d6a",
+      "white": "#a89984",
+      "brightBlack": "#928374",
+      "brightRed": "#fb4934",
+      "brightGreen": "#b8bb26",
+      "brightYellow": "#fabd2f",
+      "brightBlue": "#83a598",
+      "brightMagenta": "#d3869b",
+      "brightCyan": "#8ec07c",
+      "brightWhite": "#ebdbb2"
+    }
+  },
+  "syntaxStyles": {
+    "comment": "italic"
+  }
+}

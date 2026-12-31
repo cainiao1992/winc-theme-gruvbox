@@ -1,0 +1,82 @@
+{
+  // Gruvbox Light Hard（bg0_hard）。保存后立即生效；没写的颜色沿用 base（winc-day）。
+  // 配色来自 morhetz/gruvbox 与 jdinhify/vscode-theme-gruvbox，语法用 faded 色系。
+  "name": "Gruvbox Light Hard",
+  "base": "winc-day",
+  "dark": false,
+  "tintedTab": false,
+  "tintedRows": false,
+  "colors": {
+    "frame": "#f9f5d7",
+    "card": "#f9f5d7",
+    "popup": "#ebdbb2",
+    "text": "#3c3836",
+    "textMuted": "#665c54",
+    "textDim": "#a89984",
+    "accent": "#076678",
+    "accentFill": "#458588",
+    "selection": "#D5DFBC",
+    "error": "#9d0006",
+    "warning": "#b57614",
+    "gutter": {
+      "normal": "#bdae93",
+      "current": "#665c54"
+    },
+    "git": {
+      "modified": "#b57614",
+      "added": "#79740e",
+      "deleted": "#9d0006",
+      "conflict": "#8f3f71",
+      "untracked": "#427b58"
+    },
+    "diff": {
+      "modified": "#b57614",
+      "added": "#79740e",
+      "deleted": "#9d0006"
+    },
+    "syntax": {
+      "text": "#3c3836",
+      "keyword": "#9d0006",
+      "type": "#b57614",
+      "string": "#79740e",
+      "number": "#8f3f71",
+      "comment": "#928374",
+      "function": "#79740e",
+      "decorator": "#b57614",
+      "property": "#076678",
+      "interpolation": "#427b58",
+      "variable": "#076678",
+      "parameter": "#076678",
+      "constant": "#8f3f71",
+      "namespace": "#427b58",
+      "builtin": "#427b58",
+      "operator": "#3c3836",
+      "tag": "#427b58",
+      "attribute": "#b57614",
+      "escape": "#9d0006",
+      "macro": "#427b58",
+      "variant": "#8f3f71"
+    },
+    "ansi": {
+      "black": "#3c3836",
+      "red": "#cc241d",
+      "green": "#98971a",
+      "yellow": "#d79921",
+      "blue": "#458588",
+      "magenta": "#b16286",
+      "cyan": "#689d6a",
+      "white": "#fbf1c7",
+      "brightBlack": "#928374",
+      "brightRed": "#9d0006",
+      "brightGreen": "#79740e",
+      "brightYellow": "#b57614",
+      "brightBlue": "#076678",
+      "brightMagenta": "#8f3f71",
+      "brightCyan": "#427b58",
+      "brightWhite": "#3c3836"
+    }
+  },
+  "syntaxStyles": {
+    "comment": "italic"
+  }
+}
