@@ -40,9 +40,10 @@ jobs:
           fi
           curl -sL "https://github.com/DEEIX-AI/Winc/releases/download/v${WINC_VERSION}/$asset" -o winc.dmg
           hdiutil attach winc.dmg -mountpoint winc-dmg -nobrowse -quiet
-          sudo cp winc-dmg/winc.app/Contents/MacOS/winc /usr/local/bin/winc
+          sudo cp -R winc-dmg/winc.app /Applications/
           hdiutil detach winc-dmg -quiet
           rm winc.dmg
+          sudo ln -sf /Applications/winc.app/Contents/MacOS/winc /usr/local/bin/winc
       - name: Install Winc CLI (Linux)
         if: runner.os == 'Linux'
         run: |
@@ -60,7 +61,6 @@ jobs:
           cp winc.exe "$HOME/.local/bin/"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Winc version
-        if: runner.os != 'macOS'
         run: winc --version
       - name: Check plugin
         run: winc plugin check plugins/gruvbox
